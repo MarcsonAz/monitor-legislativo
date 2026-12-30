@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Legislativo</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --priority-accent: #b45309;
+      --priority-bg: #fffbeb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    header h1 { font-size: 1.5rem; color: var(--primary); }
+    header .meta { font-size: 0.85rem; color: var(--muted); }
+
+    section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      background: var(--border);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Grade de 5 colunas para Linhas 1 e 2 */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .grid-5 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Linha 1: Prioritárias (~1/3 da altura da tela) */
+    .grid-priority .card {
+      min-height: 30vh;
+      border-top: 4px solid var(--priority-accent);
+      background: var(--priority-bg);
+    }
+
+    /* Linha 2: Acompanhadas (altura livre) */
+    .grid-watched .card {
+      height: auto;
+      border-top: 3px solid var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card-title { font-weight: 700; font-size: 1rem; color: var(--primary); }
+    .card-house { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 8px;
+    }
+
+    .card-body { font-size: 0.85rem; color: var(--text); margin-bottom: 10px; }
+    .card-action { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+    .card-footer {
+      border-top: 1px solid rgba(0,0,0,0.07);
+      padding-top: 8px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .card-footer a, td a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-footer a:hover, td a:hover { text-decoration: underline; }
+
+    /* Linha 3: Tabela */
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    #search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .empty-msg { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Monitor Legislativo</h1>
+        <div class="meta">Acompanhamento consolidado de matérias no Senado e Congresso Nacional</div>
+      </div>
+      <div class="meta" id="ultima-geracao"></div>
+    </header>
+
+    <!-- Linha 1: Prioritárias -->
+    <section>
+      <h2>Pautas Prioritárias <span class="count-pill" id="count-prioritarias">0</span></h2>
+      <div class="grid-5 grid-priority" id="grid-prioritarias"></div>
+    </section>
+
+    <!-- Linha 2: Acompanhadas -->
+    <section>
+      <h2>Pautas Acompanhadas <span class="count-pill" id="count-acompanhadas">0</span></h2>
+      <div class="grid-5 grid-watched" id="grid-acompanhadas"></div>
+    </section>
+
+    <!-- Linha 3: Tabela Detalhada -->
+    <section>
+      <div class="table-controls">
+        <h2 style="margin-bottom:0;">Visão Detalhada (Todas) <span class="count-pill" id="count-todas">0</span></h2>
+        <input type="text" id="search-input" placeholder="Filtrar por matéria, casa, situação...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Prioridade</th>
+              <th>Matéria</th>
+              <th>Casa</th>
+              <th>Ementa</th>
+              <th>Situação</th>
+              <th>Última Ação</th>
+              <th>Atualizado</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pautas"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Dados injetados pelo scripts/build.py -->
+  <script>
+    const DADOS_INJETADOS = [{"id_materia": "166999", "nivel": "prioritaria", "casa": "Senado Federal", "tipo": "PEC", "numero": "1", "ano": "2025", "titulo_curto": "PEC 1/2025", "ementa": "Proposta de Emenda à Constituição nº 1 de 2025 (substitua pela ementa oficial).", "situacao": "Em tramitação", "ultima_acao": "Aguardando despacho/relatoria", "data_atualizacao": "28/12/2026", "link": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166999"}, {"id_materia": "173378", "nivel": "acompanhada", "casa": "Congresso Nacional", "tipo": "PLN", "numero": "1", "ano": "2026", "titulo_curto": "PLN 1/2026", "ementa": "Projeto de Lei do Congresso Nacional nº 1 de 2026 (substitua pela ementa oficial).", "situacao": "Em tramitação", "ultima_acao": "Matéria pronta para análise/pauta", "data_atualizacao": "28/12/2026", "link": "https://www.congressonacional.leg.br/materias/pesquisa/-/materia/173378"}];
+    const DATA_BUILD = "30/12/2026 13:11";
+
+    document.getElementById("ultima-geracao").textContent =
+      DATA_BUILD && !DATA_BUILD.includes("__DATA_BUILD__")
+        ? `Arquivo gerado em: ${DATA_BUILD}`
+        : "";
+
+    function criarCard(p) {
+      return `
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <span class="card-title">${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</span>
+              <span class="card-house">${p.casa}</span>
+            </div>
+            <span class="badge">${p.situacao}</span>
+            <p class="card-body">${p.ementa}</p>
+            <p class="card-action"><strong>Última ação:</strong> ${p.ultima_acao}</p>
+          </div>
+          <div class="card-footer">
+            <span>Atualiz.: ${p.data_atualizacao}</span>
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer">Abrir matéria ↗</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderizarTabela(lista) {
+      const tbody = document.getElementById("tbody-pautas");
+      if (!lista.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-msg">Nenhuma pauta encontrada.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lista.map(p => `
+        <tr>
+          <td>${p.nivel === "prioritaria" ? "Prioritária" : "Acompanhada"}</td>
+          <td><strong>${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</strong></td>
+          <td>${p.casa}</td>
+          <td>${p.ementa}</td>
+          <td>${p.situacao}</td>
+          <td>${p.ultima_acao}</td>
+          <td>${p.data_atualizacao}</td>
+          <td><a href="${p.link}" target="_blank" rel="noopener noreferrer">Portal ↗</a></td>
+        </tr>
+      `).join("");
+    }
+
+    function inicializar(pautas) {
+      const prioritarias = pautas.filter(p => (p.nivel || "").toLowerCase() === "prioritaria");
+      const acompanhadas = pautas.filter(p => (p.nivel || "").toLowerCase() !== "prioritaria");
+
+      document.getElementById("count-prioritarias").textContent = prioritarias.length;
+      document.getElementById("count-acompanhadas").textContent = acompanhadas.length;
+      document.getElementById("count-todas").textContent = pautas.length;
+
+      document.getElementById("grid-prioritarias").innerHTML = prioritarias.length
+        ? prioritarias.map(criarCard).join("")
+        : `<p class="empty-msg">Nenhuma pauta prioritária cadastrada.</p>`;
+
+      document.getElementById("grid-acompanhadas").innerHTML = acompanhadas.length
+        ? acompanhadas.map(criarCard).join("")
+        : `<p class="empty-msg">Nenhuma pauta acompanhada cadastrada.</p>`;
+
+      renderizarTabela(pautas);
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        const termo = e.target.value.toLowerCase().trim();
+        const filtradas = pautas.filter(p =>
+          Object.values(p).some(v => String(v).toLowerCase().includes(termo))
+        );
+        renderizarTabela(filtradas);
+      });
+    }
+
+    inicializar(DADOS_INJETADOS);
+  </script>
+</body>
+</html>
