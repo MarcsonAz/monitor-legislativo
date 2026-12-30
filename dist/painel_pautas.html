@@ -6,53 +6,84 @@
   <title>Monitor Legislativo</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f7fa;
       --surface: #ffffff;
-      --text: #1e293b;
+      --text: #2e3440;
+      --text-strong: #1e2430;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f4c81;
-      --priority-accent: #b45309;
-      --priority-bg: #fffbeb;
-      --badge-bg: #e0f2fe;
-      --badge-text: #0369a1;
+      --border: #e6ebf1;
+
+      /* Paleta Bulma Clean */
+      --primary: #485fc7;        /* Índigo Bulma (links e acompanhadas) */
+      --primary-soft: #eef1fc;
+      --accent: #00d1b2;         /* Turquesa Bulma (prioritárias) */
+      --accent-dark: #00947e;
+      --accent-soft: #ebfffc;
+
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      padding: 20px;
+      line-height: 1.5;
+      padding: 28px 24px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 32px;
     }
 
+    /* Cabeçalho */
     header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 12px;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    header h1 { font-size: 1.5rem; color: var(--primary); }
-    header .meta { font-size: 0.85rem; color: var(--muted); }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.025em;
+    }
 
+    header .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .build-pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Títulos de seção */
     section h2 {
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -60,43 +91,54 @@
 
     .count-pill {
       font-size: 0.75rem;
-      background: var(--border);
-      color: var(--text);
-      padding: 2px 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
 
-    /* Grade de 5 colunas para Linhas 1 e 2 */
+    .count-pill.priority {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Grade de 5 colunas (Linhas 1 e 2) */
     .grid-5 {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1180px) {
       .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (max-width: 700px) {
+    @media (max-width: 720px) {
       .grid-5 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
     }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
     }
 
     /* Linha 1: Prioritárias (~1/3 da altura da tela) */
     .grid-priority .card {
       min-height: 30vh;
-      border-top: 4px solid var(--priority-accent);
-      background: var(--priority-bg);
+      border-top: 4px solid var(--accent);
     }
 
     /* Linha 2: Acompanhadas (altura livre) */
@@ -105,39 +147,86 @@
       border-top: 3px solid var(--primary);
     }
 
-    .card-header {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .card-title { font-weight: 700; font-size: 1rem; color: var(--primary); }
-    .card-house { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .card-house {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .priority-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
 
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
     }
 
-    .card-body { font-size: 0.85rem; color: var(--text); margin-bottom: 10px; }
-    .card-action { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    .grid-priority .badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .card-action {
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+
+    .card-action strong {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
 
     .card-footer {
-      border-top: 1px solid rgba(0,0,0,0.07);
-      padding-top: 8px;
-      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .card-footer a, td a {
@@ -145,7 +234,10 @@
       text-decoration: none;
       font-weight: 600;
     }
-    .card-footer a:hover, td a:hover { text-decoration: underline; }
+
+    .card-footer a:hover, td a:hover {
+      text-decoration: underline;
+    }
 
     /* Linha 3: Tabela */
     .table-controls {
@@ -153,23 +245,34 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     #search-input {
-      padding: 7px 12px;
+      padding: 8px 14px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-family: inherit;
       font-size: 0.85rem;
-      width: 280px;
+      color: var(--text);
+      width: 300px;
       max-width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(72, 95, 199, 0.14);
     }
 
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
       overflow-x: auto;
     }
 
@@ -181,15 +284,19 @@
     }
 
     thead th {
-      background: #f1f5f9;
-      padding: 10px 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
       font-weight: 600;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     tbody td {
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -197,7 +304,18 @@
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
 
-    .empty-msg { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+    .table-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .table-pill.priority { background: var(--accent-soft); color: var(--accent-dark); }
+    .table-pill.watched { background: var(--primary-soft); color: var(--primary); }
+
+    .empty-msg { color: var(--muted); font-size: 0.86rem; font-style: italic; }
   </style>
 </head>
 <body>
@@ -205,14 +323,14 @@
     <header>
       <div>
         <h1>Monitor Legislativo</h1>
-        <div class="meta">Acompanhamento consolidado de matérias no Senado e Congresso Nacional</div>
+        <div class="subtitle">Acompanhamento consolidado de matérias no Senado e Congresso Nacional</div>
       </div>
-      <div class="meta" id="ultima-geracao"></div>
+      <div class="build-pill" id="ultima-geracao"></div>
     </header>
 
     <!-- Linha 1: Prioritárias -->
     <section>
-      <h2>Pautas Prioritárias <span class="count-pill" id="count-prioritarias">0</span></h2>
+      <h2>Pautas Prioritárias <span class="count-pill priority" id="count-prioritarias">0</span></h2>
       <div class="grid-5 grid-priority" id="grid-prioritarias"></div>
     </section>
 
@@ -251,27 +369,30 @@
   <!-- Dados injetados pelo scripts/build.py -->
   <script>
     const DADOS_INJETADOS = [{"id_materia": "166999", "nivel": "prioritaria", "casa": "Senado Federal", "tipo": "PEC", "numero": "1", "ano": "2025", "titulo_curto": "PEC 1/2025", "ementa": "Proposta de Emenda à Constituição nº 1 de 2025 (substitua pela ementa oficial).", "situacao": "Em tramitação", "ultima_acao": "Aguardando despacho/relatoria", "data_atualizacao": "28/12/2026", "link": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166999"}, {"id_materia": "173378", "nivel": "acompanhada", "casa": "Congresso Nacional", "tipo": "PLN", "numero": "1", "ano": "2026", "titulo_curto": "PLN 1/2026", "ementa": "Projeto de Lei do Congresso Nacional nº 1 de 2026 (substitua pela ementa oficial).", "situacao": "Em tramitação", "ultima_acao": "Matéria pronta para análise/pauta", "data_atualizacao": "28/12/2026", "link": "https://www.congressonacional.leg.br/materias/pesquisa/-/materia/173378"}];
-    const DATA_BUILD = "30/12/2026 13:11";
+    const DATA_BUILD = "30/12/2026 14:27";
 
-    document.getElementById("ultima-geracao").textContent =
-      DATA_BUILD && !DATA_BUILD.includes("__DATA_BUILD__")
-        ? `Arquivo gerado em: ${DATA_BUILD}`
-        : "";
+    const elGeracao = document.getElementById("ultima-geracao");
+    if (DATA_BUILD && !DATA_BUILD.includes("__DATA_BUILD__")) {
+      elGeracao.textContent = `Gerado em ${DATA_BUILD}`;
+    } else {
+      elGeracao.style.display = "none";
+    }
 
-    function criarCard(p) {
+    function criarCard(p, isPrioritaria) {
       return `
         <article class="card">
           <div>
-            <div class="card-header">
-              <span class="card-title">${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</span>
+            <div class="card-top">
               <span class="card-house">${p.casa}</span>
+              ${isPrioritaria ? `<span class="priority-tag">Prioritária</span>` : ""}
             </div>
+            <div class="card-title">${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</div>
             <span class="badge">${p.situacao}</span>
             <p class="card-body">${p.ementa}</p>
-            <p class="card-action"><strong>Última ação:</strong> ${p.ultima_acao}</p>
+            <div class="card-action"><strong>Última ação:</strong> ${p.ultima_acao}</div>
           </div>
           <div class="card-footer">
-            <span>Atualiz.: ${p.data_atualizacao}</span>
+            <span>${p.data_atualizacao}</span>
             <a href="${p.link}" target="_blank" rel="noopener noreferrer">Abrir matéria ↗</a>
           </div>
         </article>
@@ -284,18 +405,21 @@
         tbody.innerHTML = `<tr><td colspan="8" class="empty-msg">Nenhuma pauta encontrada.</td></tr>`;
         return;
       }
-      tbody.innerHTML = lista.map(p => `
-        <tr>
-          <td>${p.nivel === "prioritaria" ? "Prioritária" : "Acompanhada"}</td>
-          <td><strong>${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</strong></td>
-          <td>${p.casa}</td>
-          <td>${p.ementa}</td>
-          <td>${p.situacao}</td>
-          <td>${p.ultima_acao}</td>
-          <td>${p.data_atualizacao}</td>
-          <td><a href="${p.link}" target="_blank" rel="noopener noreferrer">Portal ↗</a></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = lista.map(p => {
+        const isPrio = (p.nivel || "").toLowerCase() === "prioritaria";
+        return `
+          <tr>
+            <td><span class="table-pill ${isPrio ? "priority" : "watched"}">${isPrio ? "Prioritária" : "Acompanhada"}</span></td>
+            <td><strong>${p.titulo_curto || `${p.tipo} ${p.numero}/${p.ano}`}</strong></td>
+            <td>${p.casa}</td>
+            <td>${p.ementa}</td>
+            <td>${p.situacao}</td>
+            <td>${p.ultima_acao}</td>
+            <td style="white-space:nowrap;">${p.data_atualizacao}</td>
+            <td style="white-space:nowrap;"><a href="${p.link}" target="_blank" rel="noopener noreferrer">Portal ↗</a></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function inicializar(pautas) {
@@ -307,11 +431,11 @@
       document.getElementById("count-todas").textContent = pautas.length;
 
       document.getElementById("grid-prioritarias").innerHTML = prioritarias.length
-        ? prioritarias.map(criarCard).join("")
+        ? prioritarias.map(p => criarCard(p, true)).join("")
         : `<p class="empty-msg">Nenhuma pauta prioritária cadastrada.</p>`;
 
       document.getElementById("grid-acompanhadas").innerHTML = acompanhadas.length
-        ? acompanhadas.map(criarCard).join("")
+        ? acompanhadas.map(p => criarCard(p, false)).join("")
         : `<p class="empty-msg">Nenhuma pauta acompanhada cadastrada.</p>`;
 
       renderizarTabela(pautas);
