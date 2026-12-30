@@ -1,0 +1,3 @@
+id_materia;nivel;casa;tipo;numero;ano;titulo_curto;ementa;situacao;ultima_acao;data_atualizacao;link
+166999;prioritaria;Senado Federal;PEC;1;2025;PEC 1/2025;Proposta de Emenda à Constituição nº 1 de 2025 (substitua pela ementa oficial).;Em tramitação;Aguardando despacho/relatoria;28/12/2026;https://www25.senado.leg.br/web/atividade/materias/-/materia/166999
+173378;acompanhada;Congresso Nacional;PLN;1;2026;PLN 1/2026;Projeto de Lei do Congresso Nacional nº 1 de 2026 (substitua pela ementa oficial).;Em tramitação;Matéria pronta para análise/pauta;28/12/2026;https://www.congressonacional.leg.br/materias/pesquisa/-/materia/173378

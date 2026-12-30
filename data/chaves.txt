@@ -1,0 +1,3 @@
+tipo;numero;ano;id_materia;nivel
+PEC;1;2025;166999;prioritaria
+PLN;1;2026;173378;acompanhada

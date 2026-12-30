@@ -1,0 +1,35 @@
+name: Atualizar Painel Legislativo
+
+on:
+  push:
+    paths:
+      - "data/pautas.txt"
+      - "src/template.html"
+      - "scripts/build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gerar JSON e HTML self-contained
+        run: python scripts/build.py
+
+      - name: Commit e push dos arquivos gerados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pautas.json dist/painel_pautas.html
+          git diff --cached --quiet || git commit -m "chore: atualiza json e painel html"
+          git push
